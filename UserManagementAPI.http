@@ -1,0 +1,92 @@
+### get all users (unauthorized)
+GET  http://localhost:5105/api/users
+
+### get all users (authorized)
+GET  http://localhost:5105/api/users
+Authorization: Bearer secret-token-123
+
+
+### get user by id (valid)
+GET  http://localhost:5105/api/users/1
+
+### get user by id (non-existent)
+GET  http://localhost:5105/api/users/9999
+
+
+### create new user (valid)
+POST  http://localhost:5105/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Sofia",
+  "lastName": "Nilsson",
+  "email": "sofia.n@techhive.com",
+  "department": "Finance"
+}
+
+### create new user (missing fields)
+POST  http://localhost:5105/api/users
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": "",
+  "department": ""
+}
+
+### create new user (invalid email)
+POST  http://localhost:5105/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Erik",
+  "lastName": "Andersson",
+  "email": "not-an-email",
+  "department": "IT"
+}
+
+
+### update existing user (valid)
+PUT  http://localhost:5105/api/users/2
+Content-Type: application/json
+
+{
+  "firstName": "Björn",
+  "lastName": "Lindberg",
+  "email": "bjorn.l@techhive.com",
+  "department": "IT Support"
+}
+
+### update user (non-existent ID)
+PUT  http://localhost:5105/api/users/9999
+Content-Type: application/json
+
+{
+  "firstName": "Ghost",
+  "lastName": "User",
+  "email": "ghost@techhive.com",
+  "department": "Unknown"
+}
+
+### update user (invalid input)
+PUT  http://localhost:5105/api/users/2
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": "invalid-email",
+  "department": ""
+}
+
+
+### delete user by id (valid)
+DELETE  http://localhost:5105/api/users/1
+
+### delete user by id (non-existent)
+DELETE  http://localhost:5105/api/users/9999
+
+### test error handeling
+GET  http://localhost:5105/api/users/throw
+Authorization: Bearer secret-token-123
